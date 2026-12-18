@@ -1,7 +1,0 @@
-=== docker push evidence (Fri, Dec 18, 2026 10:22:46 AM) ===
-sanjaysaraswat12/bookstore-backend:1.0.0 digest sha256:c71ad023... pushed
-sanjaysaraswat12/bookstore-frontend:1.0.0 digest sha256:b4f671b6... pushed
-Hub API: both tags return 200
-=== registry URLs ===
-https://hub.docker.com/r/sanjaysaraswat12/bookstore-backend
-https://hub.docker.com/r/sanjaysaraswat12/bookstore-frontend

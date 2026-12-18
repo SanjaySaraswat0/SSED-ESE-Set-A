@@ -1,7 +1,7 @@
 # SET A — Online Bookstore on Kubernetes (AI316B)
 
 Name: Sanjay Saraswat
-Roll number: 24F2002561
+Registration number: 202401100300215
 
 Deployment of the Online Bookstore (React + Node.js/Express + PostgreSQL) on Kubernetes
 (Minikube) with Prometheus monitoring, Grafana dashboards and an HTTP 5xx alert rule.
@@ -20,7 +20,6 @@ prometheus/prometheus.yml   Prometheus scrape configuration
 monitoring/            Prometheus, Grafana and cAdvisor deployment manifests,
                        Grafana datasource/dashboard/alert provisioning,
                        grafana-dashboard.json (dashboard export)
-screenshots/           Deployment and monitoring evidence
 ```
 
 ## Images (Docker Hub)

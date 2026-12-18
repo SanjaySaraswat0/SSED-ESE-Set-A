@@ -1,3 +1,0 @@
-=== ingress ===
-NAME                CLASS   HOSTS             ADDRESS        PORTS   AGE
-bookstore-ingress   nginx   bookstore.local   192.168.49.2   80      6m6s
