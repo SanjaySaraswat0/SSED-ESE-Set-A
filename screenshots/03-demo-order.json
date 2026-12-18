@@ -1,0 +1,9 @@
+=== POST /api/orders (demo order) ===
+{
+  "message": "Demo order accepted",
+  "bookIds": [
+    1,
+    2
+  ],
+  "orderId": "ORD-1797568237252"
+}
