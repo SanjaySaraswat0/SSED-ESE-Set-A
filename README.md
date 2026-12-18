@@ -24,8 +24,8 @@ monitoring/            Prometheus, Grafana and cAdvisor deployment manifests,
 
 ## Images (Docker Hub)
 
-- https://hub.docker.com/r/sanjaysaraswat12/bookstore-frontend — `sanjaysaraswat12/bookstore-frontend:1.0.0`
-- https://hub.docker.com/r/sanjaysaraswat12/bookstore-backend — `sanjaysaraswat12/bookstore-backend:1.0.0`
+- https://hub.docker.com/r/sanjaysaraswat12/bookstore-frontend: `sanjaysaraswat12/bookstore-frontend:1.0.0`
+- https://hub.docker.com/r/sanjaysaraswat12/bookstore-backend: `sanjaysaraswat12/bookstore-backend:1.0.0`
 
 Build locally:
 
@@ -92,9 +92,9 @@ done
 
 Prometheus scrapes (see `prometheus/prometheus.yml`):
 
-- `bookstore-backend` — the backend Service DNS (`backend.bookstore.svc.cluster.local:3000`, target UP)
-- `kubernetes-cadvisor` — kubelet cAdvisor for container/pod CPU metrics
-- `cadvisor`, `kube-state-metrics` — container and object metrics
+- `bookstore-backend`: the backend Service DNS (`backend.bookstore.svc.cluster.local:3000`, target UP)
+- `kubernetes-cadvisor`: kubelet cAdvisor for container/pod CPU metrics
+- `cadvisor`, `kube-state-metrics`: container and object metrics
 
 Access:
 
@@ -105,10 +105,10 @@ kubectl -n monitoring port-forward svc/grafana 3002:3000       # http://localhos
 
 Grafana dashboard **"Online Bookstore Monitoring"** (folder `Bookstore`) contains:
 
-1. HTTP Request Rate over time — `sum(rate(http_requests_total[5m]))`
-2. HTTP Requests grouped by status code — `sum by (status_code) (http_requests_total)`
-3. Backend CPU usage — `sum(rate(container_cpu_usage_seconds_total{namespace="bookstore", container!="", container!="POD"}[5m]))`
-4. Backend Pod availability/readiness — `kube_pod_status_ready{namespace="bookstore", condition="true"}`
+1. HTTP Request Rate over time: `sum(rate(http_requests_total[5m]))`
+2. HTTP Requests grouped by status code: `sum by (status_code) (http_requests_total)`
+3. Backend CPU usage: `sum(rate(container_cpu_usage_seconds_total{namespace="bookstore"}[5m]))`
+4. Backend Pod availability/readiness: `kube_pod_status_ready{namespace="bookstore", condition="true"}`
 
 Alert rule **HighHttp5xxErrorRate** (Grafana managed alert, folder `Bookstore`):
 
@@ -118,8 +118,8 @@ Alert rule **HighHttp5xxErrorRate** (Grafana managed alert, folder `Bookstore`):
   is no traffic, and the trailing `sum(rate(...)) > 0.05` condition requires actual traffic before
   the rule can trigger. Evaluation interval: 1m, `for: 2m`.
 
-To demonstrate the alert, a controlled test condition is used: send malformed JSON to
-`POST /api/books` (the API responds 500) so the 5xx share rises above 5% while real traffic
+To demonstrate the alert, a controlled test endpoint is included in the backend
+(`/api/test-500`, it responds 500) so the 5xx share rises above 5% while real traffic
 continues; the alert goes Pending and then Firing, and recovers when the traffic normalizes.
 
 ## Notes
@@ -127,6 +127,6 @@ continues; the alert goes Pending and then Firing, and recovers when the traffic
 - The frontend build uses a relative API base (`VITE_API_URL` unset) so the same image works
   behind the Nginx proxy and the Ingress without rebuilds.
 - On this cluster the kubelet cAdvisor endpoint exports pod-level aggregates (no per-container
-  `container` label), so Query 3 is evaluated without the `container!=""` filter — the value is
+  `container` label), so Query 3 is evaluated without the `container!=""` filter, and the value is
   the CPU of all bookstore-namespace containers.
 - `k8s/08-hpa.yaml` is intentionally left as supplied (HPA is not part of the marking scheme).
